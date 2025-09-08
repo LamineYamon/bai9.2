@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="ch09_ex2_cart" default="war" basedir=".">
+    <property name="src.dir"     value="src/java"/>
+    <property name="build.dir"   value="build"/>
+    <property name="classes.dir" value="${build.dir}/classes"/>
+    <property name="dist.dir"    value="dist"/>
+    <property name="war.file"    value="${dist.dir}/ch09_ex2_cart.war"/>
+
+    <!-- Đường dẫn tới servlet-api.jar -->
+    <property name="tomcat.lib" value="D:/Code/Năm 3/ltw/apache-tomcat-9.0.108/lib"/>
+
+    <target name="clean">
+        <delete dir="${build.dir}"/>
+        <delete dir="${dist.dir}"/>
+    </target>
+
+    <target name="compile">
+        <mkdir dir="${classes.dir}"/>
+        <javac srcdir="${src.dir}" 
+               destdir="${classes.dir}" 
+               includeantruntime="false" 
+               encoding="UTF-8">
+            <classpath>
+                <pathelement path="${tomcat.lib}/servlet-api.jar"/>
+            </classpath>
+        </javac>
+    </target>
+
+    <target name="war" depends="compile">
+        <mkdir dir="${dist.dir}"/>
+        <war destfile="${war.file}" webxml="web/WEB-INF/web.xml">
+            <fileset dir="web"/>
+            <classes dir="${classes.dir}"/>
+        </war>
+        <echo>WAR file created at: ${war.file}</echo>
+    </target>
+</project>
